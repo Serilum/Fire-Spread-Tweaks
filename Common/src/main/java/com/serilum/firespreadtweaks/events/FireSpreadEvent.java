@@ -2,6 +2,7 @@ package com.serilum.firespreadtweaks.events;
 
 import com.natamus.collective.functions.BlockFunctions;
 import com.natamus.collective.functions.HashMapFunctions;
+import com.serilum.firespreadtweaks.config.ConfigHandler;
 import com.serilum.firespreadtweaks.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -47,6 +48,10 @@ public class FireSpreadEvent {
 	}
 
 	public static void onWorldLoad(ServerLevel level) {
+		if (!ConfigHandler.disableFireTickOnWorldLoad) {
+			return;
+		}
+
 		int firetickvalue = level.getGameRules().get(GameRules.FIRE_SPREAD_RADIUS_AROUND_PLAYER);
 		if (firetickvalue != 0) {
 			level.getGameRules().set(GameRules.FIRE_SPREAD_RADIUS_AROUND_PLAYER, 0, level.getServer());
@@ -54,12 +59,18 @@ public class FireSpreadEvent {
 	}
 	
 	public static void onWorldUnload(ServerLevel level) {
-		for (BlockPos firepos : HashMapFunctions.computeIfAbsent(firepositions, level, k -> new CopyOnWriteArrayList<BlockPos>())) {
-			BlockState firestate = level.getBlockState(firepos);
-			Block fireblock = firestate.getBlock();
-			if (fireblock instanceof FireBlock) {
-				level.setBlockAndUpdate(firepos, Blocks.AIR.defaultBlockState());
-			}		
+		CopyOnWriteArrayList<BlockPos> levelFirePositions = firepositions.remove(level);
+		if (levelFirePositions == null) {
+			return;
+		}
+
+		for (BlockPos firePos : levelFirePositions) {
+			ticksleft.remove(firePos);
+
+			Block fireBlock = level.getBlockState(firePos).getBlock();
+			if (fireBlock instanceof FireBlock) {
+				level.setBlockAndUpdate(firePos, Blocks.AIR.defaultBlockState());
+			}
 		}
 	}
 	
