@@ -10,12 +10,16 @@ import java.util.List;
 public class ConfigHandler extends DuskConfig {
 	public static HashMap<String, List<String>> configMetaData = new HashMap<String, List<String>>();
 
+	@Entry public static boolean disableFireTickOnWorldLoad = true;
 	@Entry(min = 0, max = 72000) public static int timeFireBurnsInTicks = 300;
 	@Entry public static boolean enableRandomizedFireDuration = true;
 	@Entry(min = -36000, max = 0) public static int MinRandomExtraBurnTicks = -100;
 	@Entry(min = 0, max = 36000) public static int MaxRandomExtraBurnTicks = 100;
 
 	public static void initConfig() {
+		configMetaData.put("disableFireTickOnWorldLoad", Arrays.asList(
+			"Whether the mod turns the fire spread gamerule off every time a world loads."
+		));
 		configMetaData.put("timeFireBurnsInTicks", Arrays.asList(
 			"The time a fire will keep burning for in ticks. 20 ticks = 1 second."
 		));
