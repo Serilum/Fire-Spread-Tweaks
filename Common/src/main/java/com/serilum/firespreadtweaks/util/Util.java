@@ -1,6 +1,6 @@
 package com.serilum.firespreadtweaks.util;
 
-import com.natamus.collective.data.GlobalVariables;
+import com.serilum.collective.data.GlobalVariables;
 import com.serilum.firespreadtweaks.config.ConfigHandler;
 
 public class Util {

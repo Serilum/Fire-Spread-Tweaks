@@ -1,7 +1,7 @@
 package com.serilum.firespreadtweaks.events;
 
-import com.natamus.collective.functions.BlockFunctions;
-import com.natamus.collective.functions.HashMapFunctions;
+import com.serilum.collective.functions.BlockFunctions;
+import com.serilum.collective.functions.HashMapFunctions;
 import com.serilum.firespreadtweaks.config.ConfigHandler;
 import com.serilum.firespreadtweaks.util.Util;
 import net.minecraft.core.BlockPos;

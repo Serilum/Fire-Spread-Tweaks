@@ -1,6 +1,6 @@
 package com.serilum.firespreadtweaks.config;
 
-import com.natamus.collective.config.DuskConfig;
+import com.serilum.collective.config.DuskConfig;
 import com.serilum.firespreadtweaks.util.Reference;
 
 import java.util.Arrays;

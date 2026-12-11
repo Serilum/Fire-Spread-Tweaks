@@ -1,7 +1,7 @@
 package com.serilum.firespreadtweaks;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.firespreadtweaks.forge.config.IntegrateForgeConfig;
 import com.serilum.firespreadtweaks.forge.events.ForgeFireSpreadEvent;
 import com.serilum.firespreadtweaks.util.Reference;
